@@ -61,13 +61,17 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Scripts\Character.cs" />
+    <Compile Include="Assets\Scripts\L01\S02\ExitDoor.cs" />
+    <Compile Include="Assets\Scripts\L01\S02\Couch.cs" />
     <Compile Include="Assets\Scripts\RoomLighting.cs" />
     <Compile Include="Assets\Scripts\L01\S02\Candle.cs" />
+    <Compile Include="Assets\Scripts\L01\S02\RadioDoor.cs" />
     <Compile Include="Assets\Scripts\L01\S01\Backpack.cs" />
     <Compile Include="Assets\Scripts\Card.cs" />
     <Compile Include="Assets\Scripts\Options\OptionsManager.cs" />
     <Compile Include="Assets\Scripts\Options\BrightnessManager.cs" />
     <Compile Include="Assets\Scripts\SceneIntroController.cs" />
+    <Compile Include="Assets\Scripts\L01\S02\ChatkaManager.cs" />
     <Compile Include="Assets\Scripts\CustomCursor.cs" />
     <Compile Include="Assets\Scripts\L01\S01\Stream.cs" />
     <Compile Include="Assets\Scripts\SceneLoader.cs" />
