@@ -1,4 +1,6 @@
 
+using System.Collections.Generic;
+
 public static class GameState
 {
     // Backpack
@@ -15,6 +17,9 @@ public static class GameState
 
     // Future rewards
     public static bool BonusCardUnlocked { get; private set; }
+
+    // Room lighting
+    private static HashSet<string> litRooms = new HashSet<string>();
 
     public static void OpenBackpack()
     {
@@ -39,6 +44,16 @@ public static class GameState
         FilterUsed = true;
     }
 
+    public static bool IsRoomLit(string roomId)
+    {
+        return litRooms.Contains(roomId);
+    }
+
+    public static void LightRoom(string roomId)
+    {
+        litRooms.Add(roomId);
+    }
+
     public static void ResetGameState()
     {
         BackpackOpened = false;
@@ -51,5 +66,7 @@ public static class GameState
         FilterUsed = false;
 
         BonusCardUnlocked = false;
+
+        litRooms.Clear();
     }
 }
