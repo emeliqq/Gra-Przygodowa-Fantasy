@@ -8,6 +8,13 @@ public class Couch : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        chatkaManager.Sleep();
+        if (chatkaManager != null)
+        {
+            chatkaManager.ShowSleepConfirmation();
+        }
+        else
+        {
+            Debug.LogWarning("Nie przypisano ChatkaManager do Couch!");
+        }
     }
 }

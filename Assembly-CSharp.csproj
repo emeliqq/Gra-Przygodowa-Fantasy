@@ -70,6 +70,7 @@
     <Compile Include="Assets\Scripts\Card.cs" />
     <Compile Include="Assets\Scripts\Options\OptionsManager.cs" />
     <Compile Include="Assets\Scripts\Options\BrightnessManager.cs" />
+    <Compile Include="Assets\Scripts\L01\S02\Fridge.cs" />
     <Compile Include="Assets\Scripts\SceneIntroController.cs" />
     <Compile Include="Assets\Scripts\L01\S02\ChatkaManager.cs" />
     <Compile Include="Assets\Scripts\CustomCursor.cs" />
