@@ -1,5 +1,8 @@
 
 using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class ChatkaManager : MonoBehaviour
 {
@@ -7,58 +10,197 @@ public class ChatkaManager : MonoBehaviour
     [SerializeField] private GameObject exitConfirmationPanel;
     [SerializeField] private GameObject deathPanel;
     [SerializeField] private GameObject safeExitPanel;
+    [SerializeField] private GameObject sleepConfirmationPanel;
 
     [Header("Window")]
     [SerializeField] private GameObject windowNight;
     [SerializeField] private GameObject windowDay;
 
-    private bool hasSlept = false;
+    [Header("Fade")]
+    [SerializeField] private Image fadePanel;
+    [SerializeField] private float fadeDuration = 1.3f;
+    [SerializeField] private float blackScreenDuration = 1.2f;
+
+    [Header("Death")]
+    [SerializeField] private float deathMessageDuration = 5f;
+
+    private bool isSleeping = false;
+    private bool isDying = false;
 
     private void Start()
     {
-        // Początkowo w chatce jest noc
-        windowNight.SetActive(true);
-        windowDay.SetActive(false);
+        if (windowNight != null)
+            windowNight.SetActive(!GameState.HasSlept);
+
+        if (windowDay != null)
+            windowDay.SetActive(GameState.HasSlept);
+
+        if (sleepConfirmationPanel != null)
+            sleepConfirmationPanel.SetActive(false);
+
+        if (exitConfirmationPanel != null)
+            exitConfirmationPanel.SetActive(false);
+
+        if (deathPanel != null)
+            deathPanel.SetActive(false);
+
+        if (safeExitPanel != null)
+            safeExitPanel.SetActive(false);
+
+        if (fadePanel != null)
+        {
+            Color color = fadePanel.color;
+            color.a = 0f;
+            fadePanel.color = color;
+            fadePanel.gameObject.SetActive(true);
+        }
     }
 
-    public void Sleep()
+    // Otwiera okno z pytaniem o sen
+    public void ShowSleepConfirmation()
     {
-        if (hasSlept)
+        if (!GameState.HasReturnedToCabin)
         {
-            Debug.Log("Bohaterka już spała.");
+            Debug.Log("Najpierw musisz wrócić z pokoju radiowego.");
             return;
         }
 
-        hasSlept = true;
+        if (GameState.HasSlept || isSleeping)
+            return;
 
-        // Zmiana nocy na dzień
-        windowNight.SetActive(false);
-        windowDay.SetActive(true);
+        if (sleepConfirmationPanel != null)
+            sleepConfirmationPanel.SetActive(true);
+    }
+
+    // Anuluje sen
+    public void CancelSleep()
+    {
+        if (sleepConfirmationPanel != null)
+            sleepConfirmationPanel.SetActive(false);
+    }
+
+    // Potwierdza sen
+    public void ConfirmSleep()
+    {
+        if (!GameState.HasReturnedToCabin)
+            return;
+
+        if (GameState.HasSlept || isSleeping)
+            return;
+
+        if (sleepConfirmationPanel != null)
+            sleepConfirmationPanel.SetActive(false);
+
+        StartCoroutine(SleepTransition());
+    }
+
+    private IEnumerator SleepTransition()
+    {
+        isSleeping = true;
+
+        yield return StartCoroutine(Fade(0f, 1f));
+
+        yield return new WaitForSeconds(blackScreenDuration);
+
+        if (windowNight != null)
+            windowNight.SetActive(false);
+
+        if (windowDay != null)
+            windowDay.SetActive(true);
+
+        GameState.Sleep();
+
+        yield return StartCoroutine(Fade(1f, 0f));
+
+        isSleeping = false;
 
         Debug.Log("Bohaterka przespała noc. Nastał dzień.");
     }
 
+    private IEnumerator Fade(float startAlpha, float targetAlpha)
+    {
+        if (fadePanel == null)
+        {
+            Debug.LogWarning("Nie przypisano FadePanel w ChatkaManager!");
+            yield break;
+        }
+
+        float elapsedTime = 0f;
+
+        Color color = fadePanel.color;
+        color.a = startAlpha;
+        fadePanel.color = color;
+
+        while (elapsedTime < fadeDuration)
+        {
+            elapsedTime += Time.deltaTime;
+
+            float progress = Mathf.Clamp01(elapsedTime / fadeDuration);
+            color.a = Mathf.Lerp(startAlpha, targetAlpha, progress);
+            fadePanel.color = color;
+
+            yield return null;
+        }
+
+        color.a = targetAlpha;
+        fadePanel.color = color;
+    }
+
+    // Otwiera okno potwierdzenia wyjścia
     public void ShowExitConfirmation()
     {
-        exitConfirmationPanel.SetActive(true);
+        if (isSleeping || isDying)
+            return;
+
+        if (exitConfirmationPanel != null)
+            exitConfirmationPanel.SetActive(true);
     }
 
+    // Anuluje wyjście
     public void CancelExit()
     {
-        exitConfirmationPanel.SetActive(false);
+        if (exitConfirmationPanel != null)
+            exitConfirmationPanel.SetActive(false);
     }
 
+    // Potwierdza wyjście
     public void ConfirmExit()
     {
-        exitConfirmationPanel.SetActive(false);
+        if (isSleeping || isDying)
+            return;
 
-        if (hasSlept)
+        if (exitConfirmationPanel != null)
+            exitConfirmationPanel.SetActive(false);
+
+        if (GameState.HasReturnedToCabin && GameState.HasSlept)
         {
-            safeExitPanel.SetActive(true);
+            GameState.ExitCabin();
+
+            if (safeExitPanel != null)
+                safeExitPanel.SetActive(true);
+
+            Debug.Log("Bohaterka bezpiecznie opuściła chatkę.");
         }
         else
         {
-            deathPanel.SetActive(true);
+            StartCoroutine(DeathTransition());
         }
+    }
+
+    // Komunikat o śmierci i powrót do menu
+    private IEnumerator DeathTransition()
+    {
+        isDying = true;
+
+        if (deathPanel != null)
+            deathPanel.SetActive(true);
+        else
+            Debug.LogWarning("Nie przypisano DeathPanel!");
+
+        Debug.Log("Bohaterka nie wykonała wymaganych czynności i zginęła.");
+
+        yield return new WaitForSeconds(deathMessageDuration);
+
+        SceneManager.LoadScene("MainMenu");
     }
 }
