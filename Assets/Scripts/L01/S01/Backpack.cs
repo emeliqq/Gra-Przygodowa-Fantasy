@@ -53,6 +53,7 @@ public class Backpack : MonoBehaviour, IPointerClickHandler
 
         // Unlock cards
         UnlockCards();
+        CardNotification.Show("Otrzymujesz nowe karty");
 
         Debug.Log("Backpack collected. Character animation changed.");
     }

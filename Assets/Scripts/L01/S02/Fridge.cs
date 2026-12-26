@@ -22,6 +22,7 @@ public class Fridge : MonoBehaviour, IPointerClickHandler
 
         foodCollected = true;
         foodCard.SetActive(true);
+        CardNotification.ShowCard("Konserwa");
 
         Debug.Log("Znaleziono konserwę w lodówce!");
     }

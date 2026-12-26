@@ -35,6 +35,7 @@ public class RadioRoom : MonoBehaviour
 
         GameState.CollectRadio();
         UpdateRoom();
+        CardNotification.ShowCard("Radio");
 
         Debug.Log("Dodano radio do ekwipunku!");
     }
