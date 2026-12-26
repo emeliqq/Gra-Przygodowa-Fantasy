@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.EventSystems;
 using System.Collections;
@@ -8,34 +7,34 @@ public class RadioDoor : MonoBehaviour, IPointerClickHandler
     [Header("Audio")]
     [SerializeField] private AudioSource radioAudio;
 
-    [Header("Radio Card")]
-    [SerializeField] private GameObject radioCard;
+    [Header("Radio Room")]
+    [SerializeField] private RadioRoom radioRoom;
 
-    private int clickCount = 0;
-    private bool radioCollected = false;
     private bool isPlaying = false;
+
+    private void Start()
+    {
+        // Przywraca kartę radia po powrocie z mapy
+        radioRoom.UpdateRoom();
+    }
 
     public void OnPointerClick(PointerEventData eventData)
     {
         // Nie pozwalamy klikać podczas odtwarzania dźwięku
-        if (isPlaying || radioCollected)
+        if (isPlaying)
             return;
 
-        if (clickCount == 0)
-        {
-            clickCount++;
+        // Pierwsze kliknięcie: dźwięk radia, następne: wejście do pokoju
+        if (GameState.RadioHeard)
+            radioRoom.Open();
+        else
             StartCoroutine(PlayRadio());
-        }
-        else if (clickCount == 1)
-        {
-            clickCount++;
-            CollectRadio();
-        }
     }
 
     private IEnumerator PlayRadio()
     {
         isPlaying = true;
+        GameState.HearRadio();
 
         Debug.Log("Słychać radio zza drzwi...");
 
@@ -47,23 +46,5 @@ public class RadioDoor : MonoBehaviour, IPointerClickHandler
         isPlaying = false;
 
         Debug.Log("Radio ucichło. Możesz ponownie kliknąć drzwi.");
-    }
-
-    private void CollectRadio()
-    {
-        if (radioCollected)
-            return;
-
-        radioCollected = true;
-
-        if (radioCard != null)
-        {
-            radioCard.SetActive(true);
-            Debug.Log("Dodano radio do ekwipunku!");
-        }
-        else
-        {
-            Debug.LogWarning("Nie przypisano karty Radio!");
-        }
     }
 }

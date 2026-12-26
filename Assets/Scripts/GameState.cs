@@ -25,13 +25,10 @@ public static class GameState
     public static bool CandleLit { get; private set; }
 
     // Radio and cabin
+    public static bool RadioHeard { get; private set; }
+    public static bool RadioCollected { get; private set; }
     public static bool RadioPowered { get; private set; }
     public static bool HasReturnedToCabin { get; private set; }
-
-    // Set to true once the radio room scene exists and calls ReturnToCabin()
-    private static readonly bool radioRoomRequired = false;
-    public static bool RadioRoomDone => !radioRoomRequired || HasReturnedToCabin;
-
     public static bool HasSlept { get; private set; }
     public static bool HasExitedCabin { get; private set; }
 
@@ -79,6 +76,16 @@ public static class GameState
     }
 
     // Radio methods
+    public static void HearRadio()
+    {
+        RadioHeard = true;
+    }
+
+    public static void CollectRadio()
+    {
+        RadioCollected = true;
+    }
+
     public static void PowerRadio()
     {
         RadioPowered = true;
@@ -86,16 +93,13 @@ public static class GameState
 
     public static void ReturnToCabin()
     {
-        if (!RadioPowered)
-            return;
-
         HasReturnedToCabin = true;
     }
 
     // Sleep method
     public static void Sleep()
     {
-        if (!RadioRoomDone)
+        if (!HasReturnedToCabin)
             return;
 
         HasSlept = true;
@@ -104,7 +108,7 @@ public static class GameState
     // Safe exit method
     public static void ExitCabin()
     {
-        if (!RadioRoomDone || !HasSlept)
+        if (!HasReturnedToCabin || !HasSlept)
             return;
 
         HasExitedCabin = true;
@@ -126,6 +130,8 @@ public static class GameState
 
         CandleLit = false;
 
+        RadioHeard = false;
+        RadioCollected = false;
         RadioPowered = false;
         HasReturnedToCabin = false;
         HasSlept = false;

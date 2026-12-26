@@ -1,0 +1,53 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+// Pokój z radiem: panel wyświetlany nad chatką, otwierany drzwiami Radio_Door
+public class RadioRoom : MonoBehaviour
+{
+    [Header("Background")]
+    [SerializeField] private Image background;
+    [SerializeField] private Sprite withRadioSprite;
+    [SerializeField] private Sprite withoutRadioSprite;
+
+    [Header("Radio")]
+    [SerializeField] private GameObject radioOnTable;
+    [SerializeField] private GameObject radioCard;
+
+    // Wejście do pokoju
+    public void Open()
+    {
+        UpdateRoom();
+        gameObject.SetActive(true);
+    }
+
+    // Powrót do chatki
+    public void Close()
+    {
+        GameState.ReturnToCabin();
+        gameObject.SetActive(false);
+    }
+
+    // Kliknięcie radia na stole
+    public void TakeRadio()
+    {
+        if (GameState.RadioCollected)
+            return;
+
+        GameState.CollectRadio();
+        UpdateRoom();
+
+        Debug.Log("Dodano radio do ekwipunku!");
+    }
+
+    // Ustawia tło, radio na stole i kartę zgodnie ze stanem gry
+    public void UpdateRoom()
+    {
+        bool collected = GameState.RadioCollected;
+
+        background.sprite = collected ? withoutRadioSprite : withRadioSprite;
+        radioOnTable.SetActive(!collected);
+
+        if (collected)
+            radioCard.SetActive(true);
+    }
+}

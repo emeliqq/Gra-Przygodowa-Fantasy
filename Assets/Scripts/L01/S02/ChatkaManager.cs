@@ -86,7 +86,7 @@ public class ChatkaManager : MonoBehaviour
     // Otwiera okno z pytaniem o sen
     public void ShowSleepConfirmation()
     {
-        if (!GameState.RadioRoomDone)
+        if (!GameState.HasReturnedToCabin)
         {
             Debug.Log("Najpierw musisz wrócić z pokoju radiowego.");
             return;
@@ -109,7 +109,7 @@ public class ChatkaManager : MonoBehaviour
     // Potwierdza sen
     public void ConfirmSleep()
     {
-        if (!GameState.RadioRoomDone)
+        if (!GameState.HasReturnedToCabin)
             return;
 
         if (GameState.HasSlept || isSleeping)
@@ -200,7 +200,7 @@ public class ChatkaManager : MonoBehaviour
         if (exitConfirmationPanel != null)
             exitConfirmationPanel.SetActive(false);
 
-        if (GameState.RadioRoomDone && GameState.HasSlept)
+        if (GameState.HasReturnedToCabin && GameState.HasSlept)
         {
             GameState.ExitCabin();
 
