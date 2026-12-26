@@ -1,31 +1,16 @@
-
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
+// Świeczka jest narysowana na tle chatki, a ten obiekt to przezroczyste pole na kartę zapałek
 public class Candle : MonoBehaviour, IDropHandler
 {
-    [Header("Candle Settings")]
-    [SerializeField] private Image candleImage;
-
-    [Header("Colors")]
-    [SerializeField] private Color unlitColor = Color.black;
-    [SerializeField] private Color litColor = Color.white;
-
-    private bool isLit = false;
-
-    private void Start()
-    {
-        if (candleImage == null)
-        {
-            candleImage = GetComponent<Image>();
-        }
-
-        candleImage.color = unlitColor;
-    }
+    [SerializeField] private ChatkaManager chatkaManager;
 
     public void OnDrop(PointerEventData eventData)
     {
+        if (eventData.pointerDrag == null)
+            return;
+
         Card card = eventData.pointerDrag.GetComponent<Card>();
 
         if (card == null)
@@ -37,22 +22,20 @@ public class Candle : MonoBehaviour, IDropHandler
             return;
         }
 
-        if (isLit)
+        if (chatkaManager == null)
         {
-            Debug.Log("Świeczka jest już zapalona!");
+            Debug.LogWarning("Nie przypisano ChatkaManager do Candle!");
             return;
         }
 
-        LightCandle();
+        // Rano świeczka nie jest już potrzebna
+        if (GameState.CandleLit || GameState.HasSlept)
+            return;
 
+        GameState.LightCandle();
+        chatkaManager.UpdateBackground();
         card.MarkAsUsed();
 
         Debug.Log("Zapałki zostały zużyte. Świeczka została zapalona!");
-    }
-
-    private void LightCandle()
-    {
-        isLit = true;
-        candleImage.color = litColor;
     }
 }

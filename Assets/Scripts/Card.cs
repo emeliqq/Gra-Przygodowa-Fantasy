@@ -33,6 +33,11 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
         {
             gameObject.SetActive(false);
         }
+
+        if (cardName == "Card_Matches" && GameState.CandleLit)
+        {
+            gameObject.SetActive(false);
+        }
     }
 
     public void OnBeginDrag(PointerEventData eventData)

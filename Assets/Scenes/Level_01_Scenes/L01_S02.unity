@@ -154,8 +154,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 420, y: 200}
-  m_SizeDelta: {x: 100, y: 300}
+  m_AnchoredPosition: {x: 38.9, y: 19.9}
+  m_SizeDelta: {x: 91, y: 321}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &61289811
 MonoBehaviour:
@@ -170,7 +170,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.3207547, g: 0.17611247, b: 0.17611247, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -513,8 +513,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -300, y: -330}
-  m_SizeDelta: {x: 300, y: 60}
+  m_AnchoredPosition: {x: -346.1, y: -176.3}
+  m_SizeDelta: {x: 242.4, y: 202.9}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &138802922
 MonoBehaviour:
@@ -529,7 +529,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.118867874, b: 0.118867874, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1374,7 +1374,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -5854365642003795061, guid: b42d4765ca9087943b4d689e31919353, type: 3}
+  m_Sprite: {fileID: -5854365642003795061, guid: 1dd9f9d8cc4d4f328b72bc8990f5715f, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1399,7 +1399,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 526422791}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dd7ace7599253ab4a938d11d885c1e80, type: 3}
   m_Name: 
@@ -2402,8 +2402,12 @@ MonoBehaviour:
   deathPanel: {fileID: 924700149}
   safeExitPanel: {fileID: 716370943}
   sleepConfirmationPanel: {fileID: 691324688}
-  windowNight: {fileID: 1626880710}
-  windowDay: {fileID: 1988457282}
+  windowNight: {fileID: 0}
+  windowDay: {fileID: 0}
+  sceneBackground: {fileID: 526422793}
+  nightDarkSprite: {fileID: -5854365642003795061, guid: 1dd9f9d8cc4d4f328b72bc8990f5715f, type: 3}
+  nightCandleSprite: {fileID: -5854365642003795061, guid: 5d2f8e56e706419ea882363606da2d63, type: 3}
+  morningSprite: {fileID: -5854365642003795061, guid: 911a5d9a80d24fbebac250192181a0b7, type: 3}
   fadePanel: {fileID: 1623021572}
   fadeDuration: 1.3
   blackScreenDuration: 1.2
@@ -2459,8 +2463,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 420, y: -200}
-  m_SizeDelta: {x: 100, y: 300}
+  m_AnchoredPosition: {x: -183.2, y: 10.6}
+  m_SizeDelta: {x: 60.9, y: 353.4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &954484377
 MonoBehaviour:
@@ -2475,7 +2479,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.86415094, g: 0.35707366, b: 0.35707366, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2783,8 +2787,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 200}
+  m_AnchoredPosition: {x: -81.7, y: -81.6}
+  m_SizeDelta: {x: 78.9, y: 157.3}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1042425573
 MonoBehaviour:
@@ -2799,7 +2803,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.93207544, g: 0.6172801, b: 0.6172801, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3336,8 +3340,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 349.7312, y: -30.3213}
-  m_SizeDelta: {x: 107.1939, y: 195.3625}
+  m_AnchoredPosition: {x: 419.4, y: -28.3}
+  m_SizeDelta: {x: 60.9, y: 106.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1468850483
 MonoBehaviour:
@@ -3352,14 +3356,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1365539031471768751, guid: 553751bbf135459479010fcaae46af8f, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3389,9 +3393,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24348161a00c3f74195345f27812e86a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Candle
-  candleImage: {fileID: 0}
-  unlitColor: {r: 0.45490196, g: 0.101960786, b: 0.101960786, a: 1}
-  litColor: {r: 0.9663004, g: 1, b: 0.013207495, a: 1}
+  chatkaManager: {fileID: 930929358}
 --- !u!1 &1475582906
 GameObject:
   m_ObjectHideFlags: 0
@@ -3621,7 +3623,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1626880711
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3764,7 +3766,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 930929358}
         m_TargetAssemblyTypeName: ChatkaManager, Assembly-CSharp
-        m_MethodName: CancelSleep
+        m_MethodName: CancelExit
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4624,7 +4626,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 930929358}
         m_TargetAssemblyTypeName: ChatkaManager, Assembly-CSharp
-        m_MethodName: ConfirmSleep
+        m_MethodName: ConfirmExit
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

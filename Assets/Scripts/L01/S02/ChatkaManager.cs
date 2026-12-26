@@ -16,6 +16,12 @@ public class ChatkaManager : MonoBehaviour
     [SerializeField] private GameObject windowNight;
     [SerializeField] private GameObject windowDay;
 
+    [Header("Background")]
+    [SerializeField] private Image sceneBackground;
+    [SerializeField] private Sprite nightDarkSprite;
+    [SerializeField] private Sprite nightCandleSprite;
+    [SerializeField] private Sprite morningSprite;
+
     [Header("Fade")]
     [SerializeField] private Image fadePanel;
     [SerializeField] private float fadeDuration = 1.3f;
@@ -29,6 +35,8 @@ public class ChatkaManager : MonoBehaviour
 
     private void Start()
     {
+        UpdateBackground();
+
         if (windowNight != null)
             windowNight.SetActive(!GameState.HasSlept);
 
@@ -56,10 +64,29 @@ public class ChatkaManager : MonoBehaviour
         }
     }
 
+    // Ustawia tło: ciemna noc, noc ze świeczką albo ranek
+    public void UpdateBackground()
+    {
+        Sprite sprite = nightDarkSprite;
+
+        if (GameState.HasSlept)
+            sprite = morningSprite;
+        else if (GameState.CandleLit)
+            sprite = nightCandleSprite;
+
+        if (sceneBackground == null || sprite == null)
+        {
+            Debug.LogWarning("Nie przypisano tła w ChatkaManager!");
+            return;
+        }
+
+        sceneBackground.sprite = sprite;
+    }
+
     // Otwiera okno z pytaniem o sen
     public void ShowSleepConfirmation()
     {
-        if (!GameState.HasReturnedToCabin)
+        if (!GameState.RadioRoomDone)
         {
             Debug.Log("Najpierw musisz wrócić z pokoju radiowego.");
             return;
@@ -82,7 +109,7 @@ public class ChatkaManager : MonoBehaviour
     // Potwierdza sen
     public void ConfirmSleep()
     {
-        if (!GameState.HasReturnedToCabin)
+        if (!GameState.RadioRoomDone)
             return;
 
         if (GameState.HasSlept || isSleeping)
@@ -109,6 +136,7 @@ public class ChatkaManager : MonoBehaviour
             windowDay.SetActive(true);
 
         GameState.Sleep();
+        UpdateBackground();
 
         yield return StartCoroutine(Fade(1f, 0f));
 
@@ -172,7 +200,7 @@ public class ChatkaManager : MonoBehaviour
         if (exitConfirmationPanel != null)
             exitConfirmationPanel.SetActive(false);
 
-        if (GameState.HasReturnedToCabin && GameState.HasSlept)
+        if (GameState.RadioRoomDone && GameState.HasSlept)
         {
             GameState.ExitCabin();
 

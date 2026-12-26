@@ -21,9 +21,17 @@ public static class GameState
     // Room lighting
     private static HashSet<string> litRooms = new HashSet<string>();
 
+    // Candle in the cabin
+    public static bool CandleLit { get; private set; }
+
     // Radio and cabin
     public static bool RadioPowered { get; private set; }
     public static bool HasReturnedToCabin { get; private set; }
+
+    // Set to true once the radio room scene exists and calls ReturnToCabin()
+    private static readonly bool radioRoomRequired = false;
+    public static bool RadioRoomDone => !radioRoomRequired || HasReturnedToCabin;
+
     public static bool HasSlept { get; private set; }
     public static bool HasExitedCabin { get; private set; }
 
@@ -64,6 +72,12 @@ public static class GameState
         litRooms.Add(roomId);
     }
 
+    // Candle method
+    public static void LightCandle()
+    {
+        CandleLit = true;
+    }
+
     // Radio methods
     public static void PowerRadio()
     {
@@ -81,7 +95,7 @@ public static class GameState
     // Sleep method
     public static void Sleep()
     {
-        if (!HasReturnedToCabin)
+        if (!RadioRoomDone)
             return;
 
         HasSlept = true;
@@ -90,7 +104,7 @@ public static class GameState
     // Safe exit method
     public static void ExitCabin()
     {
-        if (!HasReturnedToCabin || !HasSlept)
+        if (!RadioRoomDone || !HasSlept)
             return;
 
         HasExitedCabin = true;
@@ -109,6 +123,8 @@ public static class GameState
         FilterUsed = false;
 
         BonusCardUnlocked = false;
+
+        CandleLit = false;
 
         RadioPowered = false;
         HasReturnedToCabin = false;
