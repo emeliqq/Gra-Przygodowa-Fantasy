@@ -16,6 +16,15 @@ public class RadioRoom : MonoBehaviour
     [Header("Audio")]
     [SerializeField] private RadioBroadcast broadcast;
 
+    [Header("Map")]
+    [SerializeField] private Button mapButton;
+
+    private void Update()
+    {
+        // Podczas audycji nie można też wyjść z pokoju przez mapę
+        mapButton.interactable = GameState.BroadcastFinished;
+    }
+
     // Wejście do pokoju
     public void Open()
     {
@@ -27,6 +36,9 @@ public class RadioRoom : MonoBehaviour
     // Powrót do chatki
     public void Close()
     {
+        if (!IsBroadcastFinished())
+            return;
+
         GameState.ReturnToCabin();
         gameObject.SetActive(false);
     }
@@ -37,18 +49,24 @@ public class RadioRoom : MonoBehaviour
         if (GameState.RadioCollected)
             return;
 
-        // Radio można zabrać dopiero, gdy skończy mówić lektor
-        if (!GameState.BroadcastFinished)
-        {
-            CardNotification.Show("Radio wciąż gra...");
+        if (!IsBroadcastFinished())
             return;
-        }
 
         GameState.CollectRadio();
         UpdateRoom();
         CardNotification.ShowCard("Radio");
 
         Debug.Log("Dodano radio do ekwipunku!");
+    }
+
+    // Radio można zabrać i wyjść dopiero, gdy skończy mówić lektor
+    private bool IsBroadcastFinished()
+    {
+        if (GameState.BroadcastFinished)
+            return true;
+
+        CardNotification.Show("Audycja jeszcze trwa...");
+        return false;
     }
 
     // Ustawia tło, radio na stole i kartę zgodnie ze stanem gry

@@ -40,7 +40,8 @@ public class RadioEffect : MonoBehaviour
 
     private void Animate()
     {
-        bool playing = broadcast.IsPlaying;
+        // Po zabraniu radia muzyka gra dalej, ale na stole nie ma już czego animować
+        bool playing = broadcast.IsPlaying && !GameState.RadioCollected;
 
         // Nutki znikają płynnie, gdy muzyka ustępuje lektorowi
         notesVisibility = Mathf.MoveTowards(notesVisibility, broadcast.IsMusicPlaying ? 1f : 0f, Time.deltaTime);

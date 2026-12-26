@@ -4883,6 +4883,7 @@ MonoBehaviour:
   radioOnTable: {fileID: 2100700200}
   radioCard: {fileID: 1063859722}
   broadcast: {fileID: 2100900003}
+  mapButton: {fileID: 249682076}
 --- !u!1 &2100700200
 GameObject:
   m_ObjectHideFlags: 0
@@ -5590,12 +5591,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RadioBroadcast
   source: {fileID: 2100900002}
-  musicClip: {fileID: 8300000, guid: 0911629a84783d448862cc1208642f7c, type: 3}
-  musicVolume: 0.8
-  musicDuration: 15
-  musicFadeDuration: 2.5
+  introClip: {fileID: 8300000, guid: d3e0e754debcabe45b8f040e565e01a6, type: 3}
+  introVolume: 1
+  introDuration: 15
+  introFadeDuration: 2.5
   voiceClip: {fileID: 8300000, guid: d68936d62a2049b5b090610043c36eed, type: 3}
   voiceVolume: 1
+  closingClip: {fileID: 8300000, guid: 0911629a84783d448862cc1208642f7c, type: 3}
+  closingVolume: 0.8
 --- !u!1 &2101000000
 GameObject:
   m_ObjectHideFlags: 0

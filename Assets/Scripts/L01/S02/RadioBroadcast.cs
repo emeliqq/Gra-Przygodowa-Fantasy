@@ -1,69 +1,96 @@
 using System.Collections;
 using UnityEngine;
 
-// Audycja w radiu: najpierw fragment muzyki, potem lektor
+// Audycja w radiu: fragment muzyki, lektor, a potem zapowiedziany utwór aż do snu
 public class RadioBroadcast : MonoBehaviour
 {
     [SerializeField] private AudioSource source;
 
-    [Header("Music")]
-    [SerializeField] private AudioClip musicClip;
-    [SerializeField, Range(0f, 1f)] private float musicVolume = 0.7f;
-    [SerializeField] private float musicDuration = 15f;
-    [SerializeField] private float musicFadeDuration = 2.5f;
+    [Header("Intro Music")]
+    [SerializeField] private AudioClip introClip;
+    [SerializeField, Range(0f, 1f)] private float introVolume = 1f;
+    [SerializeField] private float introDuration = 15f;
+    [SerializeField] private float introFadeDuration = 2.5f;
 
     [Header("Voice")]
     [SerializeField] private AudioClip voiceClip;
     [SerializeField, Range(0f, 1f)] private float voiceVolume = 1f;
 
-    private Coroutine playing;
+    [Header("Closing Music")]
+    [SerializeField] private AudioClip closingClip;
+    [SerializeField, Range(0f, 1f)] private float closingVolume = 0.8f;
 
-    public bool IsPlaying => playing != null;
+    private Coroutine routine;
+
+    public bool IsPlaying { get; private set; }
     public bool IsMusicPlaying { get; private set; }
 
-    // Audycja leci raz na grę
-    public void Play()
+    private void Start()
     {
-        if (playing != null || GameState.BroadcastFinished)
-            return;
-
-        playing = StartCoroutine(PlayBroadcast());
+        // Powrót z mapy: utwór po lektorze gra dalej aż do snu
+        if (GameState.BroadcastFinished && !GameState.HasSlept)
+        {
+            Begin();
+            routine = StartCoroutine(PlayClosingMusic());
+        }
     }
 
-    // Wyłącza audycję, np. gdy bohaterka idzie spać
-    public void Stop()
+    // Audycja z lektorem leci raz na grę
+    public void Play()
     {
-        if (playing == null)
+        if (IsPlaying || GameState.BroadcastFinished)
             return;
 
-        StopCoroutine(playing);
-        StartCoroutine(StopSmoothly());
+        Begin();
+        routine = StartCoroutine(PlayBroadcast());
+    }
+
+    // Wyłącza radio, gdy bohaterka idzie spać
+    public void Stop()
+    {
+        if (!IsPlaying)
+            return;
+
+        if (routine != null)
+            StopCoroutine(routine);
+
+        routine = StartCoroutine(StopSmoothly());
+    }
+
+    private void Begin()
+    {
+        IsPlaying = true;
+
+        // Muzyka z menu gra też w scenach, więc gdy gra radio, ją wyciszamy
+        MusicManager.FadeTo(0f, 1f);
     }
 
     private IEnumerator PlayBroadcast()
     {
-        // Muzyka z menu gra też w scenach, więc na czas audycji ją wyciszamy
-        MusicManager.FadeTo(0f, 1f);
-
-        source.clip = musicClip;
-        source.volume = 0f;
-        source.Play();
+        StartClip(introClip, 0f, false);
         IsMusicPlaying = true;
 
-        yield return Fade(musicVolume, 1f);
-        yield return new WaitForSeconds(musicDuration);
+        yield return Fade(introVolume, 1f);
+        yield return new WaitForSeconds(introDuration);
 
         IsMusicPlaying = false;
-        yield return Fade(0f, musicFadeDuration);
+        yield return Fade(0f, introFadeDuration);
 
-        source.Stop();
-        source.clip = voiceClip;
-        source.volume = voiceVolume;
-        source.Play();
-
+        StartClip(voiceClip, voiceVolume, false);
         yield return new WaitForSeconds(voiceClip.length);
 
-        Finish();
+        // Od teraz można zabrać radio i wyjść z pokoju
+        GameState.FinishBroadcast();
+
+        yield return PlayClosingMusic();
+    }
+
+    private IEnumerator PlayClosingMusic()
+    {
+        StartClip(closingClip, 0f, true);
+        IsMusicPlaying = true;
+
+        yield return Fade(closingVolume, 1.5f);
     }
 
     private IEnumerator StopSmoothly()
@@ -71,15 +98,18 @@ public class RadioBroadcast : MonoBehaviour
         yield return Fade(0f, 1f);
 
         source.Stop();
-        Finish();
+        IsPlaying = false;
+        IsMusicPlaying = false;
+        MusicManager.FadeTo(1f, 2f);
     }
 
-    private void Finish()
+    private void StartClip(AudioClip clip, float volume, bool loop)
     {
-        IsMusicPlaying = false;
-        GameState.FinishBroadcast();
-        MusicManager.FadeTo(1f, 2f);
-        playing = null;
+        source.Stop();
+        source.clip = clip;
+        source.volume = volume;
+        source.loop = loop;
+        source.Play();
     }
 
     private IEnumerator Fade(float target, float duration)
@@ -97,8 +127,8 @@ public class RadioBroadcast : MonoBehaviour
 
     private void OnDestroy()
     {
-        // Wyjście ze sceny w trakcie audycji
-        if (playing != null)
+        // Wyjście ze sceny, gdy radio jeszcze gra
+        if (IsPlaying)
             MusicManager.FadeTo(1f, 1f);
     }
 }
