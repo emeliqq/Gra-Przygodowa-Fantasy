@@ -5591,7 +5591,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RadioBroadcast
   source: {fileID: 2100900002}
-  introClip: {fileID: 8300000, guid: d3e0e754debcabe45b8f040e565e01a6, type: 3}
+  introClip: {fileID: 8300000, guid: 388647f826da449c9590e55d2333f80e, type: 3}
   introVolume: 1
   introDuration: 15
   introFadeDuration: 2.5
