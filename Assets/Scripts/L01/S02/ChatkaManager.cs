@@ -22,6 +22,9 @@ public class ChatkaManager : MonoBehaviour
     [SerializeField] private Sprite nightCandleSprite;
     [SerializeField] private Sprite morningSprite;
 
+    [Header("Radio")]
+    [SerializeField] private RadioBroadcast radioBroadcast;
+
     [Header("Fade")]
     [SerializeField] private Image fadePanel;
     [SerializeField] private float fadeDuration = 1.3f;
@@ -124,6 +127,9 @@ public class ChatkaManager : MonoBehaviour
     private IEnumerator SleepTransition()
     {
         isSleeping = true;
+
+        if (radioBroadcast != null)
+            radioBroadcast.Stop();
 
         yield return StartCoroutine(Fade(0f, 1f));
 

@@ -27,6 +27,7 @@ public static class GameState
     // Radio and cabin
     public static bool RadioHeard { get; private set; }
     public static bool RadioCollected { get; private set; }
+    public static bool BroadcastFinished { get; private set; }
     public static bool RadioPowered { get; private set; }
     public static bool HasReturnedToCabin { get; private set; }
     public static bool HasSlept { get; private set; }
@@ -86,6 +87,11 @@ public static class GameState
         RadioCollected = true;
     }
 
+    public static void FinishBroadcast()
+    {
+        BroadcastFinished = true;
+    }
+
     public static void PowerRadio()
     {
         RadioPowered = true;
@@ -132,6 +138,7 @@ public static class GameState
 
         RadioHeard = false;
         RadioCollected = false;
+        BroadcastFinished = false;
         RadioPowered = false;
         HasReturnedToCabin = false;
         HasSlept = false;

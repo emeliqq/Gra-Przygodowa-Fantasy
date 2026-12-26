@@ -13,11 +13,15 @@ public class RadioRoom : MonoBehaviour
     [SerializeField] private GameObject radioOnTable;
     [SerializeField] private GameObject radioCard;
 
+    [Header("Audio")]
+    [SerializeField] private RadioBroadcast broadcast;
+
     // Wejście do pokoju
     public void Open()
     {
         UpdateRoom();
         gameObject.SetActive(true);
+        broadcast.Play();
     }
 
     // Powrót do chatki
