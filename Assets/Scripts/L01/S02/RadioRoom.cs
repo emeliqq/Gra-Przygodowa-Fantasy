@@ -37,6 +37,13 @@ public class RadioRoom : MonoBehaviour
         if (GameState.RadioCollected)
             return;
 
+        // Radio można zabrać dopiero, gdy skończy mówić lektor
+        if (!GameState.BroadcastFinished)
+        {
+            CardNotification.Show("Radio wciąż gra...");
+            return;
+        }
+
         GameState.CollectRadio();
         UpdateRoom();
         CardNotification.ShowCard("Radio");

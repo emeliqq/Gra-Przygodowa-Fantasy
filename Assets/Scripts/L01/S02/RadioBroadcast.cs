@@ -18,6 +18,9 @@ public class RadioBroadcast : MonoBehaviour
 
     private Coroutine playing;
 
+    public bool IsPlaying => playing != null;
+    public bool IsMusicPlaying { get; private set; }
+
     // Audycja leci raz na grę
     public void Play()
     {
@@ -45,9 +48,12 @@ public class RadioBroadcast : MonoBehaviour
         source.clip = musicClip;
         source.volume = 0f;
         source.Play();
+        IsMusicPlaying = true;
 
         yield return Fade(musicVolume, 1f);
         yield return new WaitForSeconds(musicDuration);
+
+        IsMusicPlaying = false;
         yield return Fade(0f, musicFadeDuration);
 
         source.Stop();
@@ -70,6 +76,7 @@ public class RadioBroadcast : MonoBehaviour
 
     private void Finish()
     {
+        IsMusicPlaying = false;
         GameState.FinishBroadcast();
         MusicManager.FadeTo(1f, 2f);
         playing = null;
